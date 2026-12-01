@@ -3,7 +3,14 @@ import os
 import sys
 import logging
 import zipfile
-from kaggle.api.kaggle_api_extended import KaggleApi
+from dotenv import load_dotenv
+
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(PROJECT_DIR, ".env"))
+
+local_kaggle_dir = os.path.join(PROJECT_DIR, ".kaggle")
+if "KAGGLE_CONFIG_DIR" not in os.environ and os.path.isfile(os.path.join(local_kaggle_dir, "kaggle.json")):
+    os.environ["KAGGLE_CONFIG_DIR"] = local_kaggle_dir
 
 from src.clean_customer import clean_customer_data
 from src.clean_sellers import clean_sellers_data
@@ -48,6 +55,7 @@ def extract_data():
 
     # Authenticating w/ Kaggle API
     print("Authenticating with Kaggle API")
+    from kaggle.api.kaggle_api_extended import KaggleApi
     api = KaggleApi()
     api.authenticate()
 

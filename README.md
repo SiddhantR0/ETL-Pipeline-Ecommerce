@@ -56,7 +56,7 @@ KAGGLE_KEY=your_kaggle_key
 
 ```bash
 python -m venv venv
-venv\Scripts\activate
+source .venv\Scripts\activate
 ```
 ### 4. Install Dependencies
 
